@@ -1,0 +1,42 @@
+# Click Ambassador campaigns as code. Apply with: ca plan -f campaigns.yaml && ca apply -f campaigns.yaml
+# Money is integer cents. Funding and publishing are separate, explicit commands.
+campaigns:
+  - name: Summer clips
+    type: clipping
+    description: Clips from the summer launch video
+    platforms: [tiktok, youtube]
+    accessMode: application
+    currency: USD
+    budgetCents: 500000
+    config:
+      cpmCents: 300
+      minQualifyingViews: 1000
+      maxPayoutPerPublicationCents: 50000
+      holdDays: 7
+    eligibility:
+      countries: [US, CA]
+      minFollowers: 5000
+      requireVerifiedAccount: true
+    brief:
+      objective: Drive trial sign-ups from the summer launch video
+      messaging: Show the before and after in the first three seconds
+      requiredMentions: ["@acme"]
+      hashtags: ["#ad"]
+      prohibitedClaims: ["Guaranteed results"]
+      disclosure: Mark the post as a paid partnership
+
+  - name: Partner referrals
+    type: ambassador
+    accessMode: application
+    currency: USD
+    budgetCents: 300000
+    config:
+      destinationUrl: https://example.com/signup
+      conversionEvent: purchase
+      model: { type: percent, rateBps: 2000 }
+      product: { name: Acme Pro }
+      attributionWindowDays: 30
+      holdDays: 30
+    brief:
+      objective: Bring in paying customers
+      disclosure: Say that you earn a commission on purchases through your link

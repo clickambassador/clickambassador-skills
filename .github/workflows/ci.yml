@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main, sync-spec]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, python: "3.9" }
+          - { os: ubuntu-latest, python: "3.14" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Lint and format check
+        run: |
+          python -m pip install --quiet ruff==0.14.10
+          ruff check --line-length 160 scripts skills integrations
+          ruff format --check --line-length 160 scripts skills integrations
+      - name: The generated catalogue is up to date with the vendored spec
+        run: python scripts/generate.py --check
+      - name: Skills are well formed and name only operations in the vendored spec
+        run: python scripts/validate.py
+      - name: Skills name only operations in the live operations index
+        run: python scripts/validate.py --live
+      - name: The helper scripts run
+        run: |
+          python skills/clickambassador-api/scripts/find_operation.py --money
+          python integrations/examples/skill_prompt.py clickambassador-api business-reporting > /dev/null
+      - name: The release artifacts build
+        run: bash scripts/package.sh

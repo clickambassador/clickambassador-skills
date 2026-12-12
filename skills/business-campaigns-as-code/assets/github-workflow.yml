@@ -1,0 +1,33 @@
+# .github/workflows/campaigns.yml: plan on pull requests, apply on merge.
+# Secret needed: CLICKAMBASSADOR_API_KEY, an organization token with campaigns:write and without money:write.
+name: Campaigns
+
+on:
+  pull_request:
+    paths: [campaigns.yaml]
+  push:
+    branches: [main]
+    paths: [campaigns.yaml]
+
+permissions:
+  contents: read
+
+concurrency: campaigns
+
+jobs:
+  campaigns:
+    runs-on: ubuntu-latest
+    env:
+      CLICKAMBASSADOR_API_KEY: ${{ secrets.CLICKAMBASSADOR_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install -g @clickambassador/cli@0.1.0
+      - run: ca doctor
+      - name: Plan
+        run: ca plan -f campaigns.yaml
+      - name: Apply
+        if: github.event_name == 'push'
+        run: ca apply -f campaigns.yaml --yes

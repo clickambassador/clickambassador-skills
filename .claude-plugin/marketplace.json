@@ -1,0 +1,16 @@
+{
+  "name": "clickambassador",
+  "owner": {
+    "name": "Click Ambassador",
+    "url": "https://clickambassador.com"
+  },
+  "description": "The official Click Ambassador marketplace: agent skills and the MCP server for businesses and creators.",
+  "plugins": [
+    {
+      "name": "clickambassador",
+      "source": "./",
+      "description": "Skills and the MCP server for Click Ambassador: campaigns, budgets, recruiting, review, referral programs and reporting for businesses; profile, campaigns, clips, referral links, earnings, payouts and orders for creators.",
+      "tags": ["creators", "marketing", "campaigns", "referrals", "mcp"]
+    }
+  ]
+}

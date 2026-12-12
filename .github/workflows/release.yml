@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag matches the plugin version
+        run: |
+          v=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          [ "v$v" = "$TAG" ] || { echo "::error::plugin.json is $v but the tag is $TAG"; exit 1; }
+      - name: Validate
+        run: |
+          python3 scripts/generate.py --check
+          python3 scripts/validate.py
+          python3 scripts/validate.py --live
+      - name: Package the plugin and the skills
+        run: bash scripts/package.sh
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            dist/*.zip
+            dist/*.skill
+      - name: GitHub Release with notes from the changelog
+        run: |
+          awk -v v="${TAG#v}" '/^## /{on = index($0, "## " v " ") == 1 || $0 == "## " v} on && !/^## /{print}' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Release $TAG" > notes.md
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes-file notes.md --verify-tag
+          gh release upload "$TAG" dist/* --clobber
+      - name: No package registry
+        run: echo "::notice::Nothing to publish to a registry - Claude Code installs this plugin from the repository itself (/plugin marketplace add clickambassador/clickambassador-skills). The artifacts are attached to the GitHub Release."
