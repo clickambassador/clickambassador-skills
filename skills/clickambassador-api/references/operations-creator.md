@@ -149,7 +149,7 @@ Areas: [analytics](#analytics), [balance](#balance), [campaigns](#campaigns), [c
 | Operation | Call | Scopes | Flags | Does |
 | --- | --- | --- | --- | --- |
 | `payout_profile.get` | GET /api/v1/creator/payout-profile | payouts:read | idempotent | How the creator is paid |
-| `payout_profile.update` | PUT /api/v1/creator/payout-profile | payouts:write | mutates, idempotent | Set how the creator is paid |
+| `payout_profile.update` | PUT /api/v1/creator/payout-profile | payouts:write + money:write | mutates, idempotent, moneyMovement | Set how the creator is paid |
 
 ## payouts
 

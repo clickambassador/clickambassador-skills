@@ -77,7 +77,7 @@ Areas: [analytics](#analytics), [assets](#assets), [brands](#brands), [campaigns
 | Operation | Call | Scopes | Flags | Does |
 | --- | --- | --- | --- | --- |
 | `conversions.list` | GET /api/v1/conversions | conversions:read | idempotent | Referral results of an ambassador campaign, per ambassador |
-| `conversions.report` | POST /api/v1/conversions | conversions:write | mutates, idempotent | Report a customer event for attribution |
+| `conversions.report` | POST /api/v1/conversions | conversions:write + money:write | mutates, idempotent, moneyMovement | Report a customer event for attribution |
 | `conversions.events.list` | GET /api/v1/conversions/events | conversions:read | idempotent | The latest conversions of an ambassador campaign, one row per event |
 
 ## creator_lists
@@ -187,7 +187,7 @@ Areas: [analytics](#analytics), [assets](#assets), [brands](#brands), [campaigns
 | `participations.reinstate` | POST /api/v1/participations/{id}/reinstate | participations:write | mutates, idempotent | Reinstate a suspended participant |
 | `participations.complete` | POST /api/v1/participations/{id}/complete | participations:write | mutates, idempotent | Mark a creator's participation as completed |
 | `participations.tags.set` | PUT /api/v1/participations/{id}/tags | participations:write | mutates, idempotent | Replace a participant's tags |
-| `participations.terms.set` | PUT /api/v1/participations/{id}/terms | participations:write | mutates, idempotent | Agree different pay with one creator, or put them back on the campaign's terms |
+| `participations.terms.set` | PUT /api/v1/participations/{id}/terms | participations:write + money:write | mutates, idempotent, moneyMovement | Agree different pay with one creator, or put them back on the campaign's terms |
 | `participations.activity_bonus.pay` | POST /api/v1/participations/{id}/activity-bonus | participations:write + money:write | mutates, idempotent, moneyMovement | Pay a hybrid campaign's fixed activity amount to a creator |
 
 ## payouts
@@ -207,9 +207,9 @@ Areas: [analytics](#analytics), [assets](#assets), [brands](#brands), [campaigns
 | Operation | Call | Scopes | Flags | Does |
 | --- | --- | --- | --- | --- |
 | `publications.list` | GET /api/v1/publications | publications:read | idempotent | List the publications submitted to a clipping campaign |
-| `publications.review` | POST /api/v1/publications/{id}/review | publications:write | mutates | Approve, reject, flag or send back a publication |
+| `publications.review` | POST /api/v1/publications/{id}/review | publications:write + money:write | mutates, moneyMovement | Approve, reject, flag or send back a publication |
 | `publications.get` | GET /api/v1/publications/{id} | publications:read | idempotent | One publication with its view history |
-| `publications.metrics.record` | POST /api/v1/publications/{id}/metrics | publications:write | mutates | Record a publication's view count by hand |
+| `publications.metrics.record` | POST /api/v1/publications/{id}/metrics | publications:write + money:write | mutates, moneyMovement | Record a publication's view count by hand |
 
 ## replies
 
