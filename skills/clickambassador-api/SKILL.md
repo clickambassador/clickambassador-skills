@@ -53,7 +53,7 @@ first mutating or money-moving call.
   flagged `destructive`) cannot be undone: confirm with the person first.
 - **Never invent data.** `unsupported` (501) and null figures mean the platform cannot know; report that, do not
   estimate.
-- **Some steps need a person in a browser**: paying at a `checkoutUrl`, Stripe onboarding, platform sign-in,
+- **Some steps need a person in a browser**: paying at a `checkoutUrl`, Stripe onboarding,
   approving a device login. Hand over the URL and wait; then read the status operation.
 
 ## When a call fails

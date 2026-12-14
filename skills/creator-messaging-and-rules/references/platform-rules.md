@@ -82,7 +82,7 @@ covered, the help centre says to use the Help button in the app to reach support
 
 ## Accounts
 
-- An account can be proven by platform sign-in, a bio code, or manual review by an administrator. "An unproven
+- An account is proven by a code in its bio, or by manual review of that code by an administrator. "An unproven
   account can still be listed on your profile, but campaigns that require a verified account will not accept it."
   (help: Connect your social accounts)
 - An account another creator has verified cannot be added (`social_accounts.add` answers 409).

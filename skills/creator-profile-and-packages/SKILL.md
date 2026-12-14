@@ -1,6 +1,6 @@
 ---
 name: creator-profile-and-packages
-description: Set up and maintain a creator's Click Ambassador profile - username, bio, categories, creator types, portfolio, social accounts and proof of ownership (bio code or platform sign-in), marketplace preferences, saved application answers, notification preferences, and the fixed-price packages businesses can order. Use it whenever a creator wants to get started on Click Ambassador, complete or improve their profile, connect or verify a TikTok, Instagram, YouTube, Facebook or X account, understand their trust profile, or create, price, edit, pause or remove a package. Needs a personal creator token (ca_cre_).
+description: Set up and maintain a creator's Click Ambassador profile - username, bio, categories, creator types, portfolio, social accounts and proof of ownership (a code in the bio), marketplace preferences, saved application answers, notification preferences, and the fixed-price packages businesses can order. Use it whenever a creator wants to get started on Click Ambassador, complete or improve their profile, connect or verify a TikTok, Instagram, YouTube, Facebook or X account, understand their trust profile, or create, price, edit, pause or remove a package. Needs a personal creator token (ca_cre_).
 ---
 
 # Creator profile and packages
@@ -41,17 +41,12 @@ Portfolio: `profile.portfolio.replace` sets the whole list (up to 12) in order; 
 
 1. `social_accounts.add` with `platform` and `account` (handle or profile URL). Ownership starts unproven; a
    `followers` number given here is self-reported. An account another creator has verified answers 409.
-2. Prove it, one of:
-   - **Bio code** (works for every platform): `social_accounts.verification.start` issues a code (each call voids
-     the last). The creator pastes it into the account's public bio and saves. Then
-     `social_accounts.verification.check`: true proves ownership and replaces the self-reported follower count with
-     the platform's own; false means the code is not visible yet (wait a minute, try again); `unsupported` means the
-     platform cannot be read and the code stays for an administrator to review. The code can be removed after it
-     passes.
-   - **Platform sign-in**: `social_accounts.connect.start` returns a URL the creator must open in a browser where
-     they are signed in to Click Ambassador. You cannot finish this step for them; it expires after a few minutes.
-     Afterwards `social_accounts.list` shows the account connected. It answers `unsupported` for a platform that is
-     not configured (today sign-in is available for YouTube); use the bio code instead.
+2. Prove it with a code in the bio, the one way for every platform: `social_accounts.verification.start` issues a
+   code (each call voids the last). The creator pastes it into the account's public bio and saves. Then
+   `social_accounts.verification.check`: true proves ownership and replaces the self-reported follower count with
+   the platform's own; false means the code is not visible yet (wait a minute, try again); `unsupported` means the
+   platform cannot be read and the code stays for an administrator to review. The code can be removed after it
+   passes.
 3. An unproven account can stay on the profile, but campaigns that require a verified account will not accept it.
 
 `social_accounts.remove` deletes an account with its verification; publications already submitted from it stay.
@@ -82,7 +77,7 @@ what happens after an order).
 
 `profile.get`, `profile.update`, `profile.trust.get`, `profile.portfolio.list`, `profile.portfolio.replace`,
 `social_accounts.list`, `social_accounts.add`, `social_accounts.remove`, `social_accounts.verification.start`,
-`social_accounts.verification.check`, `social_accounts.connect.start`, `marketplace_preferences.get`,
+`social_accounts.verification.check`, `marketplace_preferences.get`,
 `marketplace_preferences.update`, `saved_answers.list`, `saved_answers.create`, `saved_answers.update`,
 `saved_answers.delete`, `creator.notification_preferences.get`, `creator.notification_preferences.update`,
 `packages.list`, `packages.create`, `packages.update`, `packages.delete`, `public.categories.list`,

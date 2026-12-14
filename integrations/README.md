@@ -27,7 +27,7 @@ names that directory. Keep each folder intact, since `SKILL.md` links to files n
 server (below) or install the CLI.
 
 ```sh
-git clone --depth 1 --branch v0.1.1 https://github.com/clickambassador/clickambassador-skills
+git clone --depth 1 --branch v0.1.2 https://github.com/clickambassador/clickambassador-skills
 cp -R clickambassador-skills/skills/* <your-runtime-skills-directory>/
 ```
 
@@ -49,7 +49,7 @@ python3 integrations/examples/skill_prompt.py business-reporting clickambassador
 ```
 
 Then give the model the operations as tools. With the Python SDK
-(`pip install git+https://github.com/clickambassador/clickambassador-python@v0.1.1`):
+(`pip install git+https://github.com/clickambassador/clickambassador-python@v0.1.2`):
 
 ```python
 from clickambassador import ClickAmbassador, tools

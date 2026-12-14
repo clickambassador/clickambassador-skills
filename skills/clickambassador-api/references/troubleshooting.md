@@ -69,10 +69,9 @@ tens of seconds.
 
 ## unsupported (501)
 
-The platform cannot do it: a social platform that cannot be read or is not configured for sign-in
-(`social_accounts.connect.start`, `social_accounts.verification.check`), Stripe not configured
-(`payout_account.onboarding.start`). There is no workaround through the API; say so, and offer the documented
-alternative (bio code instead of sign-in, manual review by an administrator). Never fill the gap with an estimate.
+The platform cannot do it: a social platform that cannot be read (`social_accounts.verification.check`), Stripe not
+configured (`payout_account.onboarding.start`). There is no workaround through the API; say so, and offer the
+documented alternative (manual review of the bio code by an administrator). Never fill the gap with an estimate.
 
 ## internal (500)
 

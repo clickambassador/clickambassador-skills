@@ -3,6 +3,17 @@
 All notable changes to this project are recorded here. Versions follow [semantic versioning](https://semver.org):
 a renamed or removed skill is a major change, a new skill or materially new guidance is a minor one.
 
+## 0.1.2
+
+Written against the current API document (279 operations).
+
+- A social account is proven by the code in its bio only: `social_accounts.connect.start` and the message-code
+  operations are gone from the API, and the profile skill, the API model, troubleshooting and the platform rules no
+  longer offer platform sign-in.
+- The operation catalogue lists `exports.bigquery.set` and `exports.bigquery.remove`; the reporting skill names them.
+- The budget skill says `campaigns.refund` answers `refunds` (each refund's provider id and status).
+- The pinned CLI in the campaigns-as-code skill and its workflow is 0.1.9.
+
 ## 0.1.1
 
 Written against the current API document (280 operations).

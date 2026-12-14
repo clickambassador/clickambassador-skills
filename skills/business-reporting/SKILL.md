@@ -77,6 +77,7 @@ ca analytics campaign get <id> --from 2026-01-05 --to 2026-01-11 --json > campai
 
 Also there: `reports.campaigns.get`, `analytics.campaign.clips.get`, `analytics.campaign.funnel.get`,
 `reports.schedule.set` (the weekly report by email), `reports.digest.set` (a daily digest to Slack or Discord),
-`exports.create`.
+`exports.create`, `exports.bigquery.set` and `exports.bigquery.remove` (a weekly load of the export datasets into the
+business's own BigQuery dataset; prove the settings with `exports.create` and `destination: "bigquery"`).
 
 MCP tools: `analytics_organization_get`, `analytics_campaign_get`, `campaigns_list`, `payouts_list`.

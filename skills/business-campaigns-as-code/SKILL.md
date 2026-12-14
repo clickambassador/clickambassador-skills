@@ -83,7 +83,7 @@ to the main branch.
   the rate limit, and fails early with a clear message.
 - Do not print the token, and do not pass it on the command line (it would appear in logs); the environment
   variable is read automatically.
-- Pin the CLI version (`npm install -g @clickambassador/cli@0.1.6`) so a pipeline does not change behaviour on its
+- Pin the CLI version (`npm install -g @clickambassador/cli@0.1.9`) so a pipeline does not change behaviour on its
   own.
 
 ## Scripting beyond campaigns

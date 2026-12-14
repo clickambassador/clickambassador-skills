@@ -58,7 +58,8 @@ Same sequence (limits, read, dry run where offered, explicit yes, kept key, veri
 - `participations.activity_bonus.pay`: pays a hybrid ambassador campaign's fixed activity amount once per
   participation; a repeat answers `grantedCents` 0.
 - `campaigns.refund`: for a completed or cancelled campaign, returns unspent money to the original payment methods.
-  Counts nothing against the cap but needs `money:write`. Answers `refundedCents` 0 when nothing is left.
+  Counts nothing against the cap but needs `money:write`. Answers `refundedCents` 0 when nothing is left; `refunds`
+  carries the provider's id and status of each refund.
 - Standing commitments are not flagged as money movement but spend the budget: a `view_milestone` rule
   (`rules.create`) and per-creator terms (`participations.terms.set`). Confirm them like payments.
 
