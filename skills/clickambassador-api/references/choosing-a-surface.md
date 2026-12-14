@@ -47,7 +47,7 @@ not in a terminal). The last line on stderr is the error as one JSON object.
 | Language | Install | Call |
 | --- | --- | --- |
 | TypeScript / JavaScript | `npm install @clickambassador/sdk` | `await ca.campaigns.publish({ id }, { dryRun: true })` |
-| Python | `pip install git+https://github.com/clickambassador/clickambassador-python@v0.1.0` | `client.campaigns.publish(id, dry_run=True)` |
+| Python | `pip install git+https://github.com/clickambassador/clickambassador-python@v0.1.1` | `client.campaigns.publish(id, dry_run=True)` |
 
 Other languages are published under https://github.com/clickambassador. Every SDK reads `CLICKAMBASSADOR_API_KEY`,
 generates Idempotency-Keys, retries 429, 5xx and network errors only when that is safe, raises typed errors by

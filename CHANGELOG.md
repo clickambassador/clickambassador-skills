@@ -3,6 +3,17 @@
 All notable changes to this project are recorded here. Versions follow [semantic versioning](https://semver.org):
 a renamed or removed skill is a major change, a new skill or materially new guidance is a minor one.
 
+## 0.1.1
+
+Written against the current API document (280 operations).
+
+- The operation catalogue lists the 74 operations added since 0.1.0, among them campaign terms and controls, referral
+  links for clipping campaigns, budget and pacing, shortlist and rate cards, recruiting, the company page, reports and
+  exports.
+- Dry run: most business write operations now have one; the API model and the campaigns-as-code skill say so.
+- One line in the launch, budget, recruiting and reporting skills names the new operations each of them can use.
+- Install lines point at the current packages.
+
 ## 0.1.0
 
 First release. Written against API document 1.0.0 (206 operations).

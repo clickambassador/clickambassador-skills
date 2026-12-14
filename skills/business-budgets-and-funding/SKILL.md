@@ -79,6 +79,9 @@ Same sequence (limits, read, dry run where offered, explicit yes, kept key, veri
 `campaigns.pause`, `campaigns.list`, `payouts.list`, `earnings.list`, `rules.create`, `rules.list`, `orders.place`,
 `orders.pay`, `orders.approve`, `participations.activity_bonus.pay`, `participations.terms.set`.
 
+Also there: `campaigns.budget.lower` (takes unspent budget back out of a campaign) and `campaigns.terms.update`
+(rates and caps of a running clipping campaign: a raise applies at once, a cut after notice); both have a dry run.
+
 MCP tools: `campaigns_budget_get`, `campaigns_fund` (with `dry_run` and `idempotency_key`), `campaigns_refund`.
 CLI: `ca campaigns budget get <id>`, `ca campaigns fund <id> --amount-cents 250000 --dry-run`, then the same without
 `--dry-run` and with `--idempotency-key <key>`; `ca ops --money` lists every money-moving operation.

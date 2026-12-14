@@ -75,4 +75,8 @@ ca analytics campaign get <id> --from 2026-01-05 --to 2026-01-11 --json > campai
 `conversions.list`, `earnings.list`, `publications.list`, `participations.list`, `disputes.list`,
 `notifications.list`, `me.get`.
 
+Also there: `reports.campaigns.get`, `analytics.campaign.clips.get`, `analytics.campaign.funnel.get`,
+`reports.schedule.set` (the weekly report by email), `reports.digest.set` (a daily digest to Slack or Discord),
+`exports.create`.
+
 MCP tools: `analytics_organization_get`, `analytics_campaign_get`, `campaigns_list`, `payouts_list`.

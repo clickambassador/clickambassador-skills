@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: npm install -g @clickambassador/cli@0.1.0
+      - run: npm install -g @clickambassador/cli@0.1.6
       - run: ca doctor
       - name: Plan
         run: ca plan -f campaigns.yaml

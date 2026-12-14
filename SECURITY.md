@@ -21,7 +21,7 @@ Skills are instructions that an agent follows with a person's API token. We trea
 Every release artifact carries a build-provenance attestation:
 
 ```sh
-gh attestation verify clickambassador-skills-0.1.0.zip --repo clickambassador/clickambassador-skills
+gh attestation verify clickambassador-skills-0.1.1.zip --repo clickambassador/clickambassador-skills
 ```
 
 ## Tokens

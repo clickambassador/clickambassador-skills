@@ -90,6 +90,10 @@ From approval on, what the creator earns is charged to the campaign budget.
 `campaigns.get`, `conversations.start`, `messages.send`, `reviews.create`, `public.creators.list`,
 `public.creators.get`.
 
+Also there: `creators.similar` (creators like one you name), `participations.shortlist.set`, `invitations.stats`,
+`rate_cards.list` and `rate_cards.save` (terms to approve with), `creator_fields.list` and `creator_fields.set` (the
+organization's own fields; the body is `definitions`), `creator_tasks.create`, `creators.export`, `creators.import`.
+
 MCP tools: `creators_search`, `invitations_create`, `participations_approve`, and the others by the same rule.
 CLI: `ca creators search --platform tiktok --min-followers 10000 --verified`,
 `ca participations list --campaign-id <id> --status applied`, `ca participations approve <id>`.

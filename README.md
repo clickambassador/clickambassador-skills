@@ -9,7 +9,7 @@ yes. The plugin bundles them with the Click Ambassador MCP server, so the agent 
 tools. Everything is checked in CI against the live operations index, so a skill cannot keep naming an operation
 that no longer exists.
 
-Written against API document 1.0.0 (206 operations). MIT.
+Written against API document 1.0.0 (280 operations). MIT.
 
 ## Install
 
@@ -21,7 +21,7 @@ Written against API document 1.0.0 (206 operations). MIT.
 ```
 
 Claude Code asks for an API token when the plugin is enabled and stores it in your system keychain. To pin a
-release, add the marketplace as `https://github.com/clickambassador/clickambassador-skills.git#v0.1.0`.
+release, add the marketplace as `https://github.com/clickambassador/clickambassador-skills.git#v0.1.1`.
 
 There is no package registry involved: Claude Code installs the plugin from this repository.
 
@@ -172,7 +172,7 @@ library only.
 Verify a downloaded artifact:
 
 ```sh
-gh attestation verify clickambassador-skills-0.1.0.zip --repo clickambassador/clickambassador-skills
+gh attestation verify clickambassador-skills-0.1.1.zip --repo clickambassador/clickambassador-skills
 ```
 
 ### For the repository owner

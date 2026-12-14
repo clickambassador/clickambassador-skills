@@ -51,9 +51,9 @@ ca apply -f campaigns.yaml --dry-run   # stops after the plan
 ```
 
 Each change carries an Idempotency-Key derived from what it does, so running the same apply again after a lost
-answer repeats nothing. `ca apply --dry-run` prints the plan only: creating and updating have no server-side dry
-run, so server validation happens at apply time and, for completeness of a draft, at
-`ca campaigns publish <id> --dry-run`.
+answer repeats nothing. `ca apply --dry-run` prints the plan only; server validation happens at apply time, or
+before it with the operation's own dry run (`campaigns.create`, `campaigns.update`) and, for completeness of a draft,
+with `ca campaigns publish <id> --dry-run`.
 
 After an apply, the explicit steps a person takes (see `business-budgets-and-funding` and
 `business-launch-campaign`):
@@ -83,7 +83,7 @@ to the main branch.
   the rate limit, and fails early with a clear message.
 - Do not print the token, and do not pass it on the command line (it would appear in logs); the environment
   variable is read automatically.
-- Pin the CLI version (`npm install -g @clickambassador/cli@0.1.0`) so a pipeline does not change behaviour on its
+- Pin the CLI version (`npm install -g @clickambassador/cli@0.1.6`) so a pipeline does not change behaviour on its
   own.
 
 ## Scripting beyond campaigns

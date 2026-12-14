@@ -65,9 +65,10 @@ which is the right default for an agent.
 
 Operations flagged `dryRun` accept `dry_run=true`: the handler runs in a transaction that is rolled back, effects
 outside the database are skipped, and the answer is what the real call would return, with status 200 and
-`X-Dry-Run: true`. Today: `campaigns.publish`, `campaigns.fund`, `orders.place`, `creator.campaigns.join`,
-`creator.invitations.accept`, `creator.publications.submit`, `creator.payouts.request`. The catalogue is
-authoritative; a dry run of anything else is a 422.
+`X-Dry-Run: true`. Today: most business write operations (`campaigns.create`, `campaigns.update`,
+`campaigns.publish`, `campaigns.fund`, `campaigns.terms.update`, `orders.place`, ...) and, for creators,
+`creator.campaigns.join`, `creator.invitations.accept`, `creator.publications.submit`, `creator.payouts.request`.
+Not `campaigns.refund`. The catalogue is authoritative; a dry run of anything else is a 422.
 
 ## Flags
 

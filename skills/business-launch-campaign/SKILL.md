@@ -84,6 +84,9 @@ the amount to fund in the dashboard and continue when `campaigns.budget.get` sho
 `campaigns.listing.update`, `assets.create`, `rules.create`, `campaigns.budget.get`, `campaigns.publish`,
 `campaigns.pause`, `campaigns.resume`, `campaigns.complete`, `campaigns.cancel`, `campaigns.archive`.
 
+Also there: `campaigns.clone`, `campaigns.diff` (a campaign document against the live campaign, changing nothing),
+`campaigns.terms.update` and `campaigns.terms.list` for the money terms of a published clipping campaign.
+
 MCP tools: `campaigns_create`, `campaigns_update`, `campaigns_publish` (with `dry_run`), and the others by the same
 rule. CLI: `ca campaigns create --name "Summer clips" --type clipping --platforms tiktok,youtube --budget-cents 500000`,
 `ca campaigns publish <id> --dry-run`, `ca campaigns publish <id>`.
